@@ -59,6 +59,7 @@ Register the NAP service:
 ```
 bluez-test-nap tether
 ```
+The default bluez-test-nap will not return until interrupted by "Ctrl-C". You'll need to open another terminal for following steps.
 
 Now start the bluetooth commandline client:
 ```
@@ -69,6 +70,10 @@ On the commandline, set discoverable to yes:
 ```
 discoverable yes
 ```
+If about command gives error, try to power on the adapter first:
+```
+power on
+```
 
 Now you can start searching devices on your phone/laptop. The default device name will be "Bluez 5.51". When you try to pair it on the phone/laptop. Bluetoothctl will prompt to confirm, just type "yes". 
-When your phone connected, a "bnep0" interface will be created on Linux system and added to "tether" bridge. DHCP server will serve out a private with gateway and dns information. And the device should have internet access.
+When your phone connected, a "bnep0" interface will be created on Linux system and added to "tether" bridge. DHCP server will serve out a private ip address with gateway and dns information. And the device should have internet access.
