@@ -10,12 +10,12 @@ emerge bluez dhcp bridge-utils iptables
 
 ## Setup network
 
-Create a bridge. When the bluetooth device is connected, a network interface (bnep0) will be created and added to this bridge.
+Create a bridge. When the bluetooth device is connected, a network interface (bnep0) will be created and added to this bridge. Here, the subnet with the bluetooth device will be 192.168.100.0/24, and the bridge acts as the gateway with address 192.168.100.1
 
 ```
 brctl addbr tether
+ifconfig tether 192.168.100.1
 ```
-
 Setup iptables to provide NAT service. Here "eth0" is the interface on Linux which has internet access.
 
 ```
@@ -47,3 +47,28 @@ max-lease-time 43200;
 
 ```
 
+## Setup bluetooth
+
+Start the bluetooth daemon
+
+```
+/etc/init.d/bluetooth start
+```
+
+Register the NAP service:
+```
+bluez-test-nap tether
+```
+
+Now start the bluetooth commandline client:
+```
+bluetoothctl
+```
+
+On the commandline, set discoverable to yes:
+```
+discoverable yes
+```
+
+Now you can start searching devices on your phone/laptop. The default device name will be "Bluez 5.51". When you try to pair it on the phone/laptop. Bluetoothctl will prompt to confirm, just type "yes". 
+When your phone connected, a "bnep0" interface will be created on Linux system and added to "tether" bridge. DHCP server will serve out a private with gateway and dns information. And the device should have internet access.
