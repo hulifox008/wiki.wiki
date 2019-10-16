@@ -77,3 +77,5 @@ power on
 
 Now you can start searching devices on your phone/laptop. The default device name will be "Bluez 5.51". When you try to pair it on the phone/laptop. Bluetoothctl will prompt to confirm, just type "yes". 
 When your phone connected, a "bnep0" interface will be created on Linux system and added to "tether" bridge. DHCP server will serve out a private ip address with gateway and dns information. And the device should have internet access.
+
+bluez-simple-agent can be modified to automatically accept connections.
